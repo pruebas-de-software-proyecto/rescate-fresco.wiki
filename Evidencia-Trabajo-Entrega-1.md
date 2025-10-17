@@ -1,4 +1,5 @@
-Flujo de trabajo con Git Flow:
+Flujo de trabajo con Git Flow (Ramas):
+<img width="332" height="467" alt="image" src="https://github.com/user-attachments/assets/28ad381e-b6ef-4ed1-9020-c366297703dc" />
 
 Uso de tablero Kanban en Jira:
 <img width="1052" height="591" alt="image" src="https://github.com/user-attachments/assets/bb953a71-904c-44e4-8689-b4b597cd2ee8" />
