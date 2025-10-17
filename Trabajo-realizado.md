@@ -4,81 +4,81 @@ Durante la Entrega 1 del proyecto Rescate Fresco, se implementaron flujos de int
 
 **Vista de Listado de Lotes**
 
-Propósito: Mostrar todos los lotes disponibles de forma clara y permitir su exploración.
+* Propósito: Mostrar todos los lotes disponibles de forma clara y permitir su exploración.
 
-Acciones que puede realizar el usuario:
+* Acciones que puede realizar el usuario:
 
-Filtrar por nombre, categoría o fecha de vencimiento (RF-07).
+* Filtrar por nombre, categoría o fecha de vencimiento (RF-07).
 
-Seleccionar un lote para acceder a su detalle completo (RF-03).
+* Seleccionar un lote para acceder a su detalle completo (RF-03).
 
-Visualizar un mensaje cuando no hay resultados coincidentes.
+* Visualizar un mensaje cuando no hay resultados coincidentes.
 
 **Vista de Detalle de Lote**
 
-Propósito: Presentar información completa de un lote y habilitar acciones sobre él.
+* Propósito: Presentar información completa de un lote y habilitar acciones sobre él.
 
-Datos mostrados:
+* Datos mostrados:
 
-Nombre, descripción, categoría
+* Nombre, descripción, categoría
 
-Precio original y precio de rescate
+* Precio original y precio de rescate
 
-Stock disponible
+* Stock disponible
 
-Fecha/hora de vencimiento
+* Fecha/hora de vencimiento
 
-Fotos (URL)
+* Fotos (URL)
 
-Acciones disponibles:
+* Acciones disponibles:
 
-Editar lote (RF-04)
+* Editar lote (RF-04)
 
-Eliminar lote (RF-06)
+* Eliminar lote (RF-06)
 
 **Vista de Creación de Lote**
 
-Propósito: Permitir que una tienda (rol futuro) agregue nuevos lotes de rescate.
+* Propósito: Permitir que una tienda (rol futuro) agregue nuevos lotes de rescate.
 
-Campos obligatorios: nombre, categoría, descripción, stock, precio original y de rescate, fecha/hora de vencimiento, fotos.
+* Campos obligatorios: nombre, categoría, descripción, stock, precio original y de rescate, fecha/hora de vencimiento, fotos.
 
-Validaciones aplicadas:
+* Validaciones aplicadas:
 
-Stock > 0
+* Stock > 0
 
-Fecha/hora de vencimiento > actual
+* Fecha/hora de vencimiento > actual
 
-PrecioRescate < PrecioOriginal
+* PrecioRescate < PrecioOriginal
 
-Al menos una foto subida
+A* l menos una foto subida
 
-Resultado: El lote aparece inmediatamente en la lista y es accesible desde el detalle (RF-03).
+* Resultado: El lote aparece inmediatamente en la lista y es accesible desde el detalle (RF-03).
 
 **Vista de Edición de Lote**
 
-Propósito: Actualizar información de un lote existente.
+* Propósito: Actualizar información de un lote existente.
 
-Flujo:
+* Flujo:
 
-El usuario abre el formulario desde la vista de detalle.
+ * El usuario abre el formulario desde la vista de detalle.
 
-Los datos actuales se precargan en el formulario.
+* Los datos actuales se precargan en el formulario.
 
-Se aplican las mismas validaciones que en la creación.
+* Se aplican las mismas validaciones que en la creación.
 
-Resultado: Los cambios se reflejan en el listado y en la vista de detalle (RF-04).
+* Resultado: Los cambios se reflejan en el listado y en la vista de detalle (RF-04).
 
 **Eliminación de Lote**
 
-Propósito: Permitir la eliminación de lotes que ya no deben estar visibles.
+* Propósito: Permitir la eliminación de lotes que ya no deben estar visibles.
 
-Flujo:
+* Flujo:
 
-El usuario selecciona “Eliminar” desde la vista de detalle.
+* El usuario selecciona “Eliminar” desde la vista de detalle.
 
-El sistema solicita confirmación.
+* El sistema solicita confirmación.
 
-Tras confirmar, el lote desaparece de la lista (RF-06).
+* Tras confirmar, el lote desaparece de la lista (RF-06).
 
 **Requerimientos Funcionales Implementados**
 
