@@ -1,74 +1,117 @@
-
 ### RNF-01
-* **ID:** RNF-01
 
-* **Nombre:** Usabilidad y Simplicidad
+ID: RNF-01
 
-* **Prioridad:** Alta
+Nombre: Usabilidad y Simplicidad
 
-* **Justificación:** El éxito del proyecto depende de una adopción rápida tanto por tiendas con poco tiempo como por consumidores que buscan ofertas rápidas. Una interfaz compleja sería una barrera de entrada.
+Prioridad: Alta
 
-* **Descripción:** La interfaz de usuario debe ser intuitiva, limpia y optimizada para la velocidad. Las acciones principales (publicar un lote, reservar un lote) deben poder completarse en un máximo de 3-4 clics. El diseño debe ser responsivo, garantizando una experiencia de usuario consistente en dispositivos de escritorio y móviles.
+Justificación: El éxito del proyecto depende de una adopción rápida tanto por tiendas con poco tiempo como por consumidores que buscan ofertas rápidas. Una interfaz compleja sería una barrera de entrada.
+
+Descripción:
+
+La interfaz debe ser intuitiva, limpia y optimizada para la velocidad.
+
+Las acciones principales (crear, editar, eliminar y filtrar lotes) deben poder completarse en un máximo de 3-4 clics desde la página de Gestión de Lotes o la vista de listado.
+
+El diseño debe ser responsivo, asegurando una experiencia consistente en desktop y móviles.
+
+Estado: Parcialmente implementado (CRUD básico funcional y filtrado).
 
 ### RNF-02
-* **ID:** RNF-02
 
-* **Nombre:** Rendimiento del Sistema
+ID: RNF-02
 
-* **Prioridad:** Alta
+Nombre: Rendimiento del Sistema
 
-* **Justificación:** Las operaciones de reserva son sensibles al tiempo ("el primero que llega, se lo lleva"). El sistema debe responder rápidamente para evitar frustración y reservas fallidas por concurrencia.
+Prioridad: Alta
 
-* **Descripción:** El tiempo de respuesta del servidor para operaciones críticas (cargar lotes, procesar una reserva) no debe exceder los 500 ms bajo una carga de usuarios esperada. La base de datos debe estar indexada para optimizar las consultas de búsqueda y filtrado por geolocalización.
+Justificación: Las operaciones de visualización y filtrado deben ser rápidas para evitar frustración.
+
+Descripción:
+
+El tiempo de respuesta del servidor/cliente para operaciones críticas (listar lotes, aplicar filtros) no debe exceder los 500 ms bajo la carga esperada.
+
+La base de datos debe estar indexada para optimizar consultas de búsqueda y filtrado por criterios como fecha de vencimiento y categoría.
+
+Estado: Parcialmente implementado (filtrado local optimizado).
 
 ### RNF-03
-* **ID:** RNF-03
 
-* **Nombre:** Seguridad de la Información
+ID: RNF-03
 
-* **Prioridad:** Alta
+Nombre: Seguridad de la Información
 
-* **Justificación:** Es fundamental proteger los datos de los usuarios (personales y de transacciones) y asegurar la integridad de las operaciones para construir confianza en la plataforma.
+Prioridad: Alta
 
-**Descripción:**
+Justificación: Es fundamental proteger los datos de usuarios y la integridad de las operaciones para generar confianza en la plataforma.
 
-* Las contraseñas de los usuarios deben ser almacenadas de forma segura utilizando algoritmos de hashing y salting.
+Descripción:
 
-* Toda la comunicación entre el cliente y el servidor debe estar cifrada mediante HTTPS.
+Contraseñas de usuarios deben almacenarse de forma segura usando hashing y salting (pendiente).
 
-* El sistema debe estar protegido contra vulnerabilidades comunes (ej. SQL Injection, XSS).
+Toda la comunicación entre cliente y servidor debe estar cifrada mediante HTTPS (pendiente).
 
-* El mecanismo de QR/PIN debe ser de un solo uso y estar asociado unívocamente a una reserva.
+El sistema debe estar protegido contra vulnerabilidades comunes (SQL Injection, XSS).
+
+El mecanismo de QR/PIN debe ser de un solo uso y asociado a cada reserva (pendiente).
+
+Estado: No implementado.
 
 ### RNF-04
-* **ID:** RNF-04
 
-* **Nombre:** Transparencia y Trazabilidad
+ID: RNF-04
 
-* **Prioridad:** Media
+Nombre: Transparencia y Trazabilidad
 
-* **Justificación:** De acuerdo con los principios del proyecto, es clave que las reglas sean claras y que exista un registro de las acciones para resolver disputas y generar confianza.
+Prioridad: Media
 
-* **Descripción:** El sistema debe registrar un historial de cambios de estado para cada lote (creado, reservado, retirado, cancelado), incluyendo la fecha/hora y el usuario que inició la acción. Esta información debe ser accesible para los administradores con fines de auditoría.
+Justificación: Es clave que todas las acciones y cambios de estado queden registrados para resolver disputas y generar confianza.
+
+Descripción:
+
+Registrar un historial de cambios de estado para cada lote: creado, editado, eliminado.
+
+Incluir fecha/hora y usuario que realizó la acción.
+
+Información accesible para administradores para auditoría.
+
+Estado: No implementado.
 
 ### RNF-05
-* **ID:** RNF-05
 
-* **Nombre:** Disponibilidad del Servicio
+ID: RNF-05
 
-* ** Prioridad:** Alta
+Nombre: Disponibilidad del Servicio
 
-* **Justificación:** La plataforma debe estar operativa, especialmente en los horarios pico donde las tiendas publican sus ofertas de última hora (ej. final de la jornada laboral).
+Prioridad: Alta
 
-* **Descripción:** El sistema debe tener una disponibilidad del 99.5% o superior. Se deben implementar mecanismos de monitoreo y alertas para que el equipo de desarrollo sea notificado proactivamente de cualquier caída del servicio.
+Justificación: La plataforma debe estar operativa especialmente en horarios pico.
+
+Descripción:
+
+Disponibilidad mínima del 99.5% del sistema.
+
+Implementar monitoreo y alertas automáticas ante caídas del servicio.
+
+Estado: No implementado (entorno local).
 
 ### RNF-06
-* **ID:** RNF-06
 
-* **Nombre:** Integración con Pasarela de Pagos (Modo Desarrollo)
+ID: RNF-06
 
-* **Prioridad:** Media
+Nombre: Integración con Pasarela de Pagos (Modo Desarrollo)
 
-* **Justificación:** Aunque no se manejará dinero real en esta fase, es crucial simular el flujo completo de una transacción para validar la lógica de negocio y estar preparados para una implementación futura.
+Prioridad: Media
 
-* **Descripción:** El sistema debe integrarse con la API de una pasarela de pagos en su entorno de sandbox o test. Debe ser capaz de crear intentos de pago, manejar los estados (aprobado, rechazado) a través de webhooks, y asociar un pago exitoso a una reserva antes de confirmarla. La implementación debe ser modular para facilitar el cambio de proveedor en el futuro.
+Justificación: Aunque no se maneja dinero real, es importante simular transacciones para validar lógica de negocio.
+
+Descripción:
+
+Integrar con API de pasarela de pagos en entorno sandbox/test.
+
+Crear intentos de pago, manejar estados (aprobado/rechazado) vía webhooks y asociar pagos exitosos a reservas.
+
+Implementación modular para facilitar cambio de proveedor en el futuro.
+
+Estado: No implementado.
