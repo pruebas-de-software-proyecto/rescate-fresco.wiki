@@ -1,250 +1,226 @@
 # Requerimientos Funcionales (RF)
 
 ### Requerimiento 1
-* **ID**: RF-01
 
-* **Nombre**: Registro de usuarios y selección de rol
+ID: RF-01
 
-* **Prioridad**: Alta
+Nombre: Registro de usuarios y selección de rol
 
-* **Descripción**: El sistema debe permitir el registro de nuevos usuarios (Tiendas y Consumidores) a través de un formulario. Durante el registro, el usuario deberá seleccionar si se inscribe como "Tienda" para vender lotes o como "Consumidor" para comprar. La información solicitada se adaptará según el rol. El rol de "Admin" se gestionará internamente y no será parte del registro público.
+Prioridad: Alta
 
-**Criterios de aceptación**:
+Descripción: El sistema debe permitir el registro de nuevos usuarios (Tiendas y Consumidores) mediante un formulario. Los usuarios seleccionan su rol durante el registro. El rol de Admin se gestiona internamente.
 
-* Un usuario puede registrarse exitosamente como "Tienda" proporcionando los datos requeridos (nombre de la tienda, ubicación, etc.).
+Criterios de aceptación:
 
-* Un usuario puede registrarse exitosamente como "Consumidor" proporcionando sus datos básicos (nombre, correo, contraseña).
+Registro de usuarios Tienda y Consumidor.
 
-* El sistema valida que el correo electrónico no esté previamente registrado.
+Validación de correo único.
 
-* Al completar el registro, el usuario es redirigido al panel correspondiente a su rol.
+Redirección al panel correspondiente (pendiente).
 
-**Restricciones y validaciones:**
+Restricciones y validaciones:
 
-* El correo electrónico debe tener un formato válido y ser único en el sistema.
+Correo con formato válido y único.
 
-* La contraseña debe cumplir con políticas mínimas de seguridad (ej. longitud mínima).
+Contraseña cumple políticas mínimas.
 
-* Todos los campos marcados como obligatorios deben ser completados.
+Campos obligatorios completos.
 
 ### Requerimiento 2
-* **ID:** RF-02
 
-* **Nombre:** Autenticación de Usuarios (Login)
+ID: RF-02
 
-* **Prioridad:** Alta
+Nombre: Autenticación de Usuarios (Login)
 
-* **Descripción:** Los usuarios registrados deben poder iniciar sesión en la plataforma utilizando su correo electrónico y contraseña. El sistema debe validar las credenciales y, en caso de éxito, otorgar acceso a las funcionalidades correspondientes a su rol.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: Los usuarios registrados deben iniciar sesión usando correo y contraseña.
 
-* Un usuario registrado puede iniciar sesión con credenciales válidas.
+Criterios de aceptación:
 
-* El sistema muestra un mensaje de error si las credenciales son incorrectas.
+Inicio de sesión con credenciales válidas.
 
-* Tras un inicio de sesión exitoso, el usuario es dirigido a su vista principal (panel de tienda o explorador de lotes para consumidor).
+Mensaje de error si las credenciales son incorrectas.
 
-**Restricciones y validaciones:**
+Restricciones y validaciones:
 
-* Se podría implementar un bloqueo temporal de la cuenta tras múltiples intentos fallidos de inicio de sesión.
+Bloqueo temporal tras múltiples intentos fallidos (pendiente).
 
 ### Requerimiento 3
-* **ID:** RF-03
 
-* ** Nombre:** Publicación de Lote de Rescate
+ID: RF-03
 
-* **Prioridad:** Alta
+Nombre: Publicación de Lote de Rescate
 
-* **Descripción:** Un usuario con rol "Tienda" debe poder crear y publicar un "lote de rescate". El formulario de publicación debe incluir campos para nombre, categoría, descripción, cantidad (peso/unidades), precio original, precio de rescate, fecha/hora de vencimiento, ventana de retiro (hora de inicio y fin) y fotos del producto.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: La tienda puede crear y publicar un lote desde la página de Gestión de Lotes.
 
-* La tienda puede llenar todos los campos y publicar un nuevo lote.
+Criterios de aceptación:
 
-* El lote publicado aparece inmediatamente disponible para los consumidores.
+Completar formulario con nombre, categoría, descripción, stock, precios, fecha/hora de vencimiento y fotos.
 
-* El sistema aplica las validaciones antes de permitir la publicación.
+Lote aparece en la lista de lotes disponibles.
 
-**Restricciones y validaciones:**
-
-* El stock debe ser mayor que 0.
-
-* La fecha/hora de vencimiento debe ser futura.
-
-* El precioRescate debe ser estrictamente menor que el precioOriginal.
-
-* Se debe subir al menos una foto del lote.
+Validaciones: stock > 0, fecha futura, precioRescate < precioOriginal, al menos una foto.
 
 ### Requerimiento 4
-* **ID:** RF-04
 
-* **Nombre:** Gestión de Estado de Lotes
+ID: RF-04
 
-* **Prioridad:** Alta
+Nombre: Gestión de Estado de Lotes
 
-* **Descripción:** Los lotes publicados por la tienda deben seguir un ciclo de vida claro. La tienda debe poder visualizar y gestionar el estado de sus lotes. Los estados son: PUBLICADO, RESERVADO, RETIRADO, CADUCADO, CANCELADO. El sistema debe actualizar automáticamente el estado a CADUCADO si el lote no fue reservado y su ventana de retiro expiró.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: La tienda puede editar o eliminar un lote desde la página de Gestión de Lotes. El CRUD básico permite actualizar información y eliminar lotes. Los estados avanzados (RESERVADO, RETIRADO, CADUCADO, CANCELADO automáticos) no están implementados.
 
-* Un lote recién creado tiene el estado PUBLICADO.
+Criterios de aceptación:
 
-* Cuando un consumidor reserva un lote, su estado cambia a RESERVADO.
+Editar lote desde Gestión de Lotes.
 
-* Cuando la tienda confirma el retiro, el estado cambia a RETIRADO.
+Eliminar lote desde Gestión de Lotes con confirmación.
 
-* La tienda puede cancelar un lote PUBLICADO o RESERVADO (con políticas claras), cambiando su estado a CANCELADO.
+Restricciones y validaciones:
 
-**Restricciones y validaciones:**
-
-* Solo se pueden reservar lotes en estado PUBLICADO.
-
-* Solo se pueden retirar lotes en estado RESERVADO.
+Solo se pueden gestionar lotes desde Gestión de Lotes.
 
 ### Requerimiento 5
-* **ID:** RF-05
 
-* **Nombre:** Confirmación de Retiro con QR/PIN
+ID: RF-05
 
-* **Prioridad:** Alta
+Nombre: Confirmación de Retiro con QR/PIN
 
-* **Descripción:** Para finalizar una transacción, la tienda debe poder confirmar que el consumidor ha retirado el lote. El sistema debe proveer un mecanismo de validación seguro, como escanear un código QR único o ingresar un PIN numérico que el consumidor presentará desde su aplicación.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: La tienda debe confirmar que un consumidor retiró un lote mediante QR o PIN único.
 
-* La tienda puede acceder a una interfaz para escanear un QR o introducir un PIN.
+Criterios de aceptación: Validación del código y cambio de estado a RETIRADO.
 
-* Al validar el código con éxito, el estado de la reserva cambia a RETIRADO.
+Restricciones y validaciones: QR/PIN de un solo uso, asociado a cada reserva.
 
-* El sistema invalida el QR/PIN inmediatamente después de su uso para prevenir reutilización.
-
-* Si el código no es válido, se muestra un mensaje de error.
-
-**Restricciones y validaciones:**
-
-* El QR/PIN debe ser único por cada reserva.
 
 ### Requerimiento 6
-* **ID:** RF-06
 
-* **Nombre:** Panel de Métricas de la Tienda
+ID: RF-06
 
-* **Prioridad:** Media
+Nombre: Panel de Métricas de la Tienda
 
-* **Descripción:** La tienda debe tener acceso a un panel de control (dashboard) que muestre métricas clave de su impacto y rendimiento. Los KPIs a mostrar incluyen: kilogramos rescatados, porcentaje de merma evitada, ingresos generados por rescates y las categorías de productos más exitosas.
+Prioridad: Media
 
-**Criterios de aceptación:**
+Descripción: Mostrar métricas de impacto y rendimiento de la tienda. KPIs: kg rescatados, merma evitada, ingresos por rescate, categorías más exitosas.
 
-* El panel muestra los KPIs actualizados en tiempo real o con una frecuencia definida (ej. diaria).
 
-* Los datos pueden ser filtrados por periodos de tiempo (ej. última semana, último mes).
-
-* La visualización es clara y fácil de entender (ej. gráficos, tarjetas de resumen).
-
-**Restricciones y validaciones:**
-
-* Los cálculos de los KPIs deben ser precisos y estar basados en los lotes marcados como RETIRADO.
 
 ### Requerimiento 7
-* **ID:** RF-07
 
-* **Nombre:** Exploración y Filtrado de Lotes
+ID: RF-07
 
-* **Prioridad:** Alta.
+Nombre: Exploración y Filtrado de Lotes
 
-* **Descripción:** Un usuario con rol "Consumidor" debe poder buscar y explorar los lotes disponibles. La interfaz debe permitir filtrar los resultados por cercanía geográfica, categoría de producto, rango de precios y fecha/hora de vencimiento ("vence antes de...").
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: Consumidor puede explorar lotes disponibles y filtrarlos por categoría, fecha de vencimiento y otros criterios.
 
-* El consumidor ve una lista o mapa de lotes disponibles por defecto, ordenados por cercanía.
+Criterios de aceptación:
 
-* Al aplicar un filtro (ej. categoría "Frutas"), la lista se actualiza mostrando solo los resultados relevantes.
+Lista de lotes por defecto.
 
-* Se pueden combinar múltiples filtros simultáneamente.
+Filtrado por categoría y fecha.
 
-* Cada lote en la lista muestra información clave: nombre, precio de rescate, tienda y tiempo restante para vencer.
+Combinación de filtros.
 
-**Restricciones y validaciones:**
+Restricciones y validaciones: Geolocalización requiere permiso.
 
-* La geolocalización requiere permiso del usuario para funcionar correctamente.
+
 
 ### Requerimiento 8
-* **ID:** RF-08
 
-* **Nombre:** Reserva Express de un Lote
+ID: RF-08
 
-* **Prioridad:** Alta
+Nombre: Reserva Express de un Lote
 
-* **Descripción:** El consumidor debe poder reservar un lote disponible con un proceso rápido. Al seleccionar un lote, se mostrará claramente la ventana de retiro. Una vez confirmada, la reserva se mantendrá por un tiempo limitado (ej. 15-30 minutos) para completar el pago (en modo desarrollo), asegurando el producto temporalmente.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: Consumidor puede reservar un lote por un tiempo limitado para completar pago simulado.
 
-* El consumidor puede hacer clic en "Reservar" en un lote PUBLICADO.
 
-* El estado del lote cambia a RESERVADO y deja de estar disponible para otros usuarios.
-
-* El sistema informa al consumidor sobre la ventana de tiempo para el retiro.
-
-**Restricciones y validaciones:**
-
-* Un lote RESERVADO o CADUCADO no puede ser reservado.
 
 ### Requerimiento 9
-* ** ID:** RF-09
 
-* **Nombre:** Gestión de "Mis Reservas"
+ID: RF-09
 
-* **Prioridad:** Alta
+Nombre: Gestión de “Mis Reservas”
 
-* **Descripción:** El consumidor debe tener una sección "Mis Reservas" donde pueda ver el estado de todas sus reservas activas y pasadas. Para las reservas activas, debe poder acceder al QR/PIN de retiro, ver las instrucciones (dirección, horario) y tener la opción de cancelar la reserva según una política definida.
+Prioridad: Alta
 
-**Criterios de aceptación:**
+Descripción: Consumidor puede ver reservas activas y pasadas, acceder a QR/PIN y cancelar según política.
 
-* La sección muestra una lista de reservas con su estado (RESERVADO, RETIRADO, CANCELADO).
 
-* Al seleccionar una reserva RESERVADO, se muestra el código QR/PIN para el retiro.
-
-* El consumidor puede cancelar una reserva activa, lo que cambia su estado a CANCELADO y libera el lote (cambia a PUBLICADO nuevamente si aún está en tiempo).
-
-**Restricciones y validaciones:**
-
-* La cancelación puede estar sujeta a restricciones de tiempo (ej. no se puede cancelar 10 minutos antes del inicio de la ventana de retiro).
 
 ### Requerimiento 10
-* **ID:** RF-10
 
-* **Nombre:** Sistema de Notificaciones de "Última Hora"
+ID: RF-10
 
-* **Prioridad:** Media
+Nombre: Sistema de Notificaciones de “Última Hora”
 
-* **Descripción:** El sistema debe enviar notificaciones automáticas a los consumidores sobre lotes que están a punto de vencer. Estas alertas de "última hora" (ej. 90, 30, 10 minutos antes del vencimiento) buscan maximizar la probabilidad de rescate. Las notificaciones pueden basarse en las preferencias del usuario (categorías favoritas, tiendas seguidas).
+Prioridad: Media
 
-**Criterios de aceptación:**
+Descripción: Consumidor recibe alertas sobre lotes próximos a vencer según preferencias.
 
-* El consumidor recibe una notificación push o por correo electrónico cuando un lote cercano a su ubicación y de su interés está por vencer.
 
-* El usuario puede configurar sus preferencias de notificación.
-
-**Restricciones y validaciones:**
-
-* El usuario debe haber otorgado permisos para recibir notificaciones.
 
 ### Requerimiento 11
-* **ID:** RF-11
 
-* **Nombre:** Moderación de Contenidos
+ID: RF-11
 
-* **Prioridad:** Media
+Nombre: Moderación de Contenidos
 
-* **Descripción:** Un usuario con rol "Admin" debe poder visualizar, editar y eliminar cualquier contenido generado por los usuarios (lotes, perfiles de tienda) que no cumpla con las políticas de la plataforma.
+Prioridad: Media
 
-**Criterios de aceptación:**
+Descripción: Admin puede revisar, editar y eliminar contenido que no cumpla con las políticas.
 
-* El admin puede buscar y encontrar lotes específicos o perfiles de tienda.
 
-* El admin puede forzar un cambio de estado en un lote (ej. CANCELADO).
+### Requerimiento 12
 
-* El admin puede eliminar un lote que contenga contenido inapropiado.
+ID: RF-12
 
-**Restricciones y validaciones:**
+Nombre: Gestión de Categorías de Productos
 
-* Las acciones de moderación deben quedar registradas en un log de auditoría.
+Prioridad: Media
+
+Descripción: Admin puede crear, editar y eliminar categorías para mantener taxonomía clara.
+
+
+
+### Requerimiento 13
+
+ID: RF-13
+
+Nombre: Configuración de reglas globales
+
+Prioridad: Media
+
+Descripción: Admin puede definir reglas generales para estandarizar funcionamiento en todas las tiendas.
+
+
+### Requerimiento 14
+
+ID: RF-14
+
+Nombre: Gestión de usuarios
+
+Prioridad: Alta
+
+Descripción: Admin puede administrar usuarios (ver, editar, bloquear).
+
+
+### Requerimiento 15
+
+ID: RF-15
+
+Nombre: Métricas agregadas de plataforma
+
+Prioridad: Media
+
+Descripción: Admin puede ver métricas agregadas para evaluar impacto y tomar decisiones estratégicas.
+
