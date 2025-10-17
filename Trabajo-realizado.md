@@ -1,86 +1,107 @@
-### Flujo de Acción y Requerimientos Implementados (por vistas)
+### Flujo de Acción y Requerimientos Implementados (Entrega 1)
+
+Durante la Entrega 1 del proyecto Rescate Fresco, se implementaron flujos de interacción básicos centrados en el CRUD de lotes de rescate y la búsqueda/filtrado por fecha y categoría. La navegación se organiza por vistas/componentes, y no todo ocurre desde una única página principal.
+
 **Vista de Listado de Lotes**
 
-El usuario ingresa a la vista de lotes publicados.
+Propósito: Mostrar todos los lotes disponibles de forma clara y permitir su exploración.
 
-Desde aquí puede:
+Acciones que puede realizar el usuario:
 
-* Buscar lotes por nombre o categoría (RFN-02).
+Filtrar por nombre, categoría o fecha de vencimiento (RF-07).
 
-* Seleccionar un lote para ver su detalle (RFN-03).
+Seleccionar un lote para acceder a su detalle completo (RF-03).
 
-* Si no hay lotes o la búsqueda no arroja resultados, se muestra un mensaje indicativo.
+Visualizar un mensaje cuando no hay resultados coincidentes.
 
 **Vista de Detalle de Lote**
 
-Al seleccionar un lote desde el listado, se accede a su detalle completo:
+Propósito: Presentar información completa de un lote y habilitar acciones sobre él.
 
-* Nombre, descripción, categoría
+Datos mostrados:
 
-* Precio original y de rescate
+Nombre, descripción, categoría
 
-* Stock disponible
+Precio original y precio de rescate
 
-* Fecha de vencimiento
+Stock disponible
 
-* Fotos
+Fecha/hora de vencimiento
 
-Desde esta vista se puede:
+Fotos (URL)
 
-* Editar lote (RFN-05)
+Acciones disponibles:
 
-* Eliminar lote (RFN-06)
+Editar lote (RF-04)
+
+Eliminar lote (RF-06)
 
 **Vista de Creación de Lote**
 
-* El usuario abre el formulario para crear un nuevo lote (RFN-04).
+Propósito: Permitir que una tienda (rol futuro) agregue nuevos lotes de rescate.
 
-* Campos obligatorios: nombre, categoría, descripción, stock, precio original y de rescate, fecha de vencimiento, fotos (URL).
+Campos obligatorios: nombre, categoría, descripción, stock, precio original y de rescate, fecha/hora de vencimiento, fotos.
 
-* El sistema valida los datos antes de guardar.
+Validaciones aplicadas:
 
-Tras la creación, el lote aparece en el listado y es accesible desde la vista de detalle.
+Stock > 0
+
+Fecha/hora de vencimiento > actual
+
+PrecioRescate < PrecioOriginal
+
+Al menos una foto subida
+
+Resultado: El lote aparece inmediatamente en la lista y es accesible desde el detalle (RF-03).
 
 **Vista de Edición de Lote**
 
-* Desde la vista de detalle, el usuario selecciona editar lote (RFN-05).
+Propósito: Actualizar información de un lote existente.
 
-* El formulario se completa con los datos actuales del lote.
+Flujo:
 
-* Se aplican las mismas validaciones que en la creación.
+El usuario abre el formulario desde la vista de detalle.
 
-* Los cambios se reflejan inmediatamente en la lista y detalle del lote.
+Los datos actuales se precargan en el formulario.
+
+Se aplican las mismas validaciones que en la creación.
+
+Resultado: Los cambios se reflejan en el listado y en la vista de detalle (RF-04).
 
 **Eliminación de Lote**
 
-* Desde la vista de detalle, el usuario puede eliminar un lote (RFN-06).
+Propósito: Permitir la eliminación de lotes que ya no deben estar visibles.
 
-* El sistema solicita confirmación antes de eliminar.
+Flujo:
 
-* Tras eliminarlo, el lote desaparece de la lista y no puede recuperarse desde el MVP.
+El usuario selecciona “Eliminar” desde la vista de detalle.
 
-###  Requerimientos Funcionales Implementados (Entrega 1)
+El sistema solicita confirmación.
 
-RFN-01 – Listado de lotes
+Tras confirmar, el lote desaparece de la lista (RF-06).
 
-RFN-02 – Búsqueda de lotes
+**Requerimientos Funcionales Implementados**
 
-RFN-03 – Visualización de detalle de lote
+RF-03: Publicación de lote de rescate
 
-RFN-04 – Creación de lote
+RF-04: Gestión de estado de lotes (limitada al CRUD básico; no hay reservas ni QR)
 
-RFN-05 – Edición de lote
+RF-06: Panel de métricas (no implementado en esta entrega, pendiente)
 
-RFN-06 – Eliminación de lote
+RF-07: Exploración y filtrado de lotes (incluyendo fecha de vencimiento)
 
-### Requerimientos No Implementados (Pendientes)
+RF-05, RF-08, RF-09, RF-10, RF-11: No implementados aún (reservas, retiro con QR/PIN, notificaciones, moderación, panel de métricas)
 
-Autenticación de usuarios y roles (Tienda/Consumidor/Admin)
+** Requerimientos No Funcionales Parcialmente Cubiertos**
 
-Integración de pagos (sandbox o real)
+RNF-01 – Usabilidad y simplicidad: Interfaz básica pero funcional, navegación clara entre listado, detalle, creación y edición.
 
-Métricas y panel de KPIs
+RNF-02 – Rendimiento del sistema: Consultas de listado y filtrado optimizadas para datos locales (Vite + React).
 
-Notificaciones de última hora
+RNF-03 – Seguridad de la información: No hay autenticación ni almacenamiento real de usuarios aún.
 
-Gestión de reservas y ventana de retiro
+RNF-04 – Transparencia y trazabilidad: No implementado; pendiente para futuras iteraciones.
+
+RNF-05 – Disponibilidad del servicio: Entorno local con Vite; no desplegado en nube todavía.
+
+RNF-06 – Integración con pasarela de pagos: No implementado.
