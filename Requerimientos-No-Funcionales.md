@@ -1,3 +1,6 @@
+# Requerimientos No Funcionales (RNF)
+En esta entrega definimos los siguientes requerimientos no funcionales (sujeto a cambios en las siguientes entregas):
+
 ### RNF-01
 
 * **ID:** RNF-01
