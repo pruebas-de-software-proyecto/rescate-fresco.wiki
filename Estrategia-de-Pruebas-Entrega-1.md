@@ -8,4 +8,8 @@ Para esta primera entrega, hemos implementado la siguiente metodología de prueb
 
 ## Casos de Prueba
 
+Durante esta entrega se probaron los siguientes casos de prueba:
+
 ## Resultados y Problemas encontrados
+De las pruebas realizadas en esta entrega, se obtuvieron los siguientes resultados:
+
