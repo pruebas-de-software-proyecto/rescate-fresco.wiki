@@ -260,3 +260,5 @@ En base al contexto entregado, el equipo definió los siguientes requerimientos 
 * **Descripción:** Admin puede ver métricas agregadas para evaluar impacto y tomar decisiones estratégicas.
 
 ***
+## Implementado en esta entrega
+En esta entrega se implementaron los requisitos RF-3, RF-4 y RF-7
