@@ -1,10 +1,10 @@
 ### RNF-01
 
-* **ID:** RNF-01**
+* **ID:** RNF-01
 
-* **Nombre:** Usabilidad y Simplicidad**
+* **Nombre:** Usabilidad y Simplicidad
 
-* **Prioridad:** Alta**
+* **Prioridad:** Alta
 
 * **Justificación:** El éxito del proyecto depende de una adopción rápida tanto por tiendas con poco tiempo como por consumidores que buscan ofertas rápidas. Una interfaz compleja sería una barrera de entrada.
 
@@ -43,13 +43,13 @@
 
 ### RNF-03
 
-**ID:** RNF-03
+* **ID:** RNF-03
 
-**Nombre:** Seguridad de la Información
+* **Nombre:** Seguridad de la Información
 
-**Prioridad:** Alta
+* **Prioridad:** Alta
 
-**Justificación:** Es fundamental proteger los datos de usuarios y la integridad de las operaciones para generar confianza en la plataforma.
+* **Justificación:** Es fundamental proteger los datos de usuarios y la integridad de las operaciones para generar confianza en la plataforma.
 
 **Descripción:**
 
@@ -113,13 +113,13 @@
 
 ### RNF-06
 
-**ID:** RNF-06
+* **ID:** RNF-06
 
-**Nombre:** Integración con Pasarela de Pagos (Modo Desarrollo)
+* **Nombre:** Integración con Pasarela de Pagos (Modo Desarrollo)
 
-**Prioridad:** Media
+* **Prioridad:** Media
 
-**Justificación:** Aunque no se maneja dinero real, es importante simular transacciones para validar lógica de negocio.
+* **Justificación:** Aunque no se maneja dinero real, es importante simular transacciones para validar lógica de negocio.
 
 **Descripción:**
 
