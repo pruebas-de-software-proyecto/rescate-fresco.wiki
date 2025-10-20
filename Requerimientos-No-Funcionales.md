@@ -83,7 +83,7 @@
 
 * Información accesible para administradores para auditoría.
 
-* Estado: No implementado.
+**Estado:** No implementado.
 
 
 ***
@@ -120,6 +120,8 @@
 * **Prioridad:** Media
 
 * **Justificación:** Aunque no se maneja dinero real, es importante simular transacciones para validar lógica de negocio.
+
+**Estado:** No implementado.
 
 **Descripción:**
 
