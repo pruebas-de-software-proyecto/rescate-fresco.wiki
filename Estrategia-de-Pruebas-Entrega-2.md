@@ -1,0 +1,1 @@
+Para la segunda entrega del proyecto, se mantuvo la estrategia de pruebas, es decir, cada una hacia sus pruebas unitarias manuales y luego se utilizaba Vitest + React Testing Library. Una vez todo estaba bien, se subía a develop una vez que funcionaba
