@@ -27,6 +27,7 @@ Aquí encontrarás toda la documentación relacionada con el desarrollo, impleme
 
 7. [**Estrategia de Pruebas – Entrega 1**](https://github.com/pruebas-de-software-proyecto/rescate-fresco/wiki/7.-Estrategia-de-Pruebas-Entrega-1)  
    Planificación, tipos de pruebas aplicadas y resultados obtenidos durante la primera fase.
+8. [**Estrategia de Pruebas - Entrega 2**](https://github.com/pruebas-de-software-proyecto/rescate-fresco/wiki/Estrategia-de-Pruebas-Entrega-2)
 
 ---
 
